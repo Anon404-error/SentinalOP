@@ -1,0 +1,9 @@
+# Local runtime
+.runtime/
+**/venv/
+**/.venv/
+**/node_modules/
+**/target/
+**/__pycache__/
+**/*.py[cod]
+.env

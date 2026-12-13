@@ -1,0 +1,20 @@
+groups:
+  - name: sentinelops-alerts
+    rules:
+      - alert: SentinelOpsBackendDown
+        expr: up{job="sentinelops-backend"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "SentinelOps backend is down"
+          description: "Prometheus cannot scrape the SentinelOps Spring Boot Actuator endpoint."
+
+      - alert: SentinelOpsHighServerErrorRate
+        expr: sum(rate(http_server_requests_seconds_count{job="sentinelops-backend",status=~"5.."}[5m])) > 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "SentinelOps backend is returning 5xx responses"
+          description: "Prometheus observed server-error responses from the backend."
